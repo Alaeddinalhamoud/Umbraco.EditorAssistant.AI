@@ -20,6 +20,7 @@ public sealed class FileAISettingsStore(IWebHostEnvironment environment, IDataPr
         try
         {
             await _gate.WaitAsync(cancellationToken);
+
             try
             {
                 return await ReadCoreAsync(cancellationToken);
@@ -46,19 +47,26 @@ public sealed class FileAISettingsStore(IWebHostEnvironment environment, IDataPr
         try
         {
             await _gate.WaitAsync(cancellationToken);
+
             try
             {
                 var current = await ReadCoreAsync(cancellationToken);
                 var apiKey = request.Provider.Equals("Ollama", StringComparison.OrdinalIgnoreCase)
                     ? string.Empty
                     : string.IsNullOrWhiteSpace(request.ApiKey) ? current?.ApiKey : request.ApiKey;
+
                 AIAssistantController.ValidateRequest(request, apiKey);
 
                 var settings = new AISettings(request.Provider, request.Model, request.Endpoint, apiKey!, request.Enabled);
+             
                 var json = JsonSerializer.Serialize(settings);
+             
                 var protectedValue = _protector.Protect(json);
+              
                 Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
+              
                 var temporaryPath = $"{FilePath}.{Guid.NewGuid():N}.tmp";
+               
                 try
                 {
                     await File.WriteAllTextAsync(temporaryPath, protectedValue, cancellationToken);
@@ -95,6 +103,7 @@ public sealed class FileAISettingsStore(IWebHostEnvironment environment, IDataPr
 
         var protectedValue = await File.ReadAllTextAsync(FilePath, cancellationToken);
         var json = _protector.Unprotect(protectedValue);
+       
         return JsonSerializer.Deserialize<AISettings>(json);
     }
 }

@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
     <UmbracoVersion Condition="'$(UmbracoVersion)' == ''">17.7.0</UmbracoVersion>
-    <EditorAssistantVersion Condition="'$(EditorAssistantVersion)' == ''">1.2.1</EditorAssistantVersion>
+    <EditorAssistantVersion Condition="'$(EditorAssistantVersion)' == ''">1.2.3</EditorAssistantVersion>
   </PropertyGroup>
   <ItemGroup>
     <!-- Consume the packed DLL and static assets, never a project reference. -->

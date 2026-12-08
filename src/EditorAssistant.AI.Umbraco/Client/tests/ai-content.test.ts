@@ -44,6 +44,20 @@ describe('AI rich text insertion', () => {
     expect(editor.getText()).toBe('Hello beautiful world');
   });
 
+  it.each(['<p>Rewritten content</p>', '<h2>New title</h2><p>New introduction</p><ul><li><p>New point</p></li></ul>'])
+    ('replaces the entire field when no text is selected and supports undo: %s', content => {
+      const { editor, data } = setup(6);
+      let updates = 0;
+      editor.on('update', () => updates++);
+      editor.commands.setTextSelection(1);
+      insertAiContent(data, content, 'replace');
+      // TipTap adds an editable trailing paragraph after a list.
+      expect(editor.getHTML()).toBe(content + (content.endsWith('</ul>') ? '<p></p>' : ''));
+      expect(updates).toBe(1);
+      editor.commands.undo();
+      expect(editor.getHTML()).toBe('<p>Hello world</p>');
+    });
+
   it('preserves supported headings and lists', () => {
     const { editor, data } = setup(12);
     insertAiContent(data, '<h2>Title</h2><ul><li><p>Point</p></li></ul>', 'insert');

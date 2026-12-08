@@ -20,8 +20,7 @@ public sealed class ChatClientFactory(IHttpClientFactory httpClientFactory, IMem
         {
             var cacheKey = CreateCacheKey(settings, prompt);
 
-            if (!bypassCache && cache.TryGetValue<Models.ChatResponse>(cacheKey, out var cachedResponse) &&
-                cachedResponse is not null)
+            if (!bypassCache && cache.TryGetValue<Models.ChatResponse>(cacheKey, out var cachedResponse) && cachedResponse is not null)
             {
                 logger.Debug("Returning cached AI response for provider {Provider} and model {Model}.", settings.Provider, settings.Model);
 
@@ -94,19 +93,13 @@ public sealed class ChatClientFactory(IHttpClientFactory httpClientFactory, IMem
 
     private async Task<Models.ChatResponse> GetGeminiResponseAsync(AISettings settings, string prompt, CancellationToken cancellationToken)
     {
-        using var client = new Google.GenAI.Client(
-            enterprise: false,
-            vertexAI: false,
-            apiKey: settings.ApiKey,
+        using var client = new Google.GenAI.Client(enterprise: false, vertexAI: false, apiKey: settings.ApiKey,
             clientOptions: new Google.GenAI.Types.ClientOptions
             {
                 HttpClientFactory = () => httpClientFactory.CreateClient()
             });
 
-        var result = await client.Models.GenerateContentAsync(
-            model: settings.Model,
-            contents: prompt,
-            cancellationToken: cancellationToken);
+        var result = await client.Models.GenerateContentAsync(model: settings.Model, contents: prompt, cancellationToken: cancellationToken);
 
         var text = result.Text;
       

@@ -4,6 +4,14 @@ Editor Assistant AI helps editors write and improve content in the Umbraco Rich 
 
 ## Release notes
 
+### 1.2.3 (8 December 2026)
+
+- Add Replace all content to the Rich Text Editor assistant when no text is selected. Whole-field replacement preserves supported formatting, participates in change tracking, and supports undo.
+- Improve rewrite instructions to return revised content, preserve meaning and key details, and avoid invented facts or links. Use selected text first, or supplied field context when nothing is selected; ask for source text when none is supplied.
+- Clarify the popup guidance for rewriting existing content and add regression coverage for whole-field replacement, structured content, change tracking, and undo.
+- Update Google.GenAI to 2.4.0, Serilog to 4.4.2, Microsoft.Extensions.AI and Microsoft.Extensions.AI.OpenAI to 10.11.1, and Umbraco compile-time packages to 17.8.3.
+- Add an author credit and LinkedIn link to the backoffice setup footer, and synchronize package and backoffice display versions to 1.2.3.
+
 ### 1.2.1 (11 November 2026)
 
 - Support Umbraco CMS 17.7+ in the 17.x line and 18.x with one .NET 10 package; limit Umbraco dependencies to versions below 19.
@@ -46,7 +54,7 @@ dotnet add package EditorAssistant.AI.Umbraco
 Alternatively, add the package reference to the web project's `.csproj`:
 
 ```xml
-<PackageReference Include="EditorAssistant.AI.Umbraco" Version="1.2.1" />
+<PackageReference Include="EditorAssistant.AI.Umbraco" Version="1.2.3" />
 ```
 
 Restore and start the Umbraco website:
@@ -185,7 +193,7 @@ The **AI Assistant** toolbar button uses a sparkle icon. Select it to open the i
 3. In its toolbar configuration, add **AI Assistant** to the desired toolbar row and save the data type. Repeat for other rich text data types where needed.
 4. Open a content item using that property. Optionally select text, then click the **AI Assistant** toolbar button.
 5. In **Your instruction**, enter a request, such as "Improve the selected text and make it more professional", and select **Generate**. Optionally check **Include the field's existing text as context** to send the entire field's plain text alongside your instruction.
-6. Review the generated preview. Choose **Insert** at the captured cursor position, **Replace selected text**, or **Insert after selected text**. **Regenerate** requests a new result; **Cancel** leaves the field untouched.
+6. Review the generated preview. With text selected, choose **Replace selected text** or **Insert after selected text**. Without a selection, choose **Insert** at the captured cursor position or **Replace all content** to replace the entire field. **Regenerate** requests a new result; **Cancel** leaves the field untouched.
 7. Save or publish the content normally. Insertion uses TipTap commands and participates in the editor's change tracking and undo history.
 
 Formatting must be supported by the data type's enabled TipTap extensions. The assistant accepts paragraphs, headings (h2-h6), lists, bold, italic, blockquotes, line breaks, and links. Unsupported output shows an error so you can regenerate it. Previewed HTML is constrained and shown in a sandboxed frame. If the rich text changes while the dialog is open, cancel and reopen the assistant to capture a fresh selection.
@@ -196,7 +204,7 @@ Formatting must be supported by the data type's enabled TipTap extensions. The a
 
 The popup separates **Your instruction** and **Review your draft** into two panels on wide screens and stacks them on smaller screens. The preview panel shows an empty state before generation, a loading message while the provider responds, and the generated draft when it is ready. Selected text can be expanded in the instruction panel.
 
-The context checkbox is off by default. It sends only the current Rich Text Editor field's existing text, rather than the whole content item, to help the AI match the topic and tone. Hover over the info icon beside the checkbox, or focus it with the keyboard, to see the explanation. Press **Escape** to dismiss the tooltip. Including context does not automatically change the field.
+The context checkbox is off by default. It sends only the current Rich Text Editor field's existing text, rather than the whole content item, to help the AI match the topic and tone. Hover over the info icon beside the checkbox, or focus it with the keyboard, to see the explanation. Press **Escape** to dismiss the tooltip. For a rewrite, select the passage to revise or enable this checkbox to supply the field text when nothing is selected. You can also include source text in your instruction. Without source text, the assistant is instructed to ask for it. Including context does not automatically change the field; review the draft and choose an insertion or replacement action to apply it.
 
 **Generate** creates the first draft; **Regenerate** requests another result. Insertion options appear after a draft is generated. **Cancel** stays available during generation and cancels the browser request.
 

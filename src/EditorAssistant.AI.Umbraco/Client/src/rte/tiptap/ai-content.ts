@@ -47,10 +47,11 @@ export function insertAiContent(data: AiPromptDialogData, content: string, actio
   if (JSON.stringify(editor.getJSON()) !== JSON.stringify(data.document))
     throw new Error('The rich text changed while the dialog was open. Cancel and reopen AI Assistant.');
   const html = prepareAiContent(content, editor);
-  const range = action === 'replace' ? { from, to } : to;
+  const replacementRange = from === to ? { from: 0, to: editor.state.doc.content.size } : { from, to };
+  const range = action === 'replace' ? replacementRange : to;
   const parsed = createNodeFromContent(html, editor.schema, { errorOnInvalidContent: true, parseOptions: { preserveWhitespace: 'full' } });
-  const start = editor.state.doc.resolve(action === 'replace' ? from : to);
-  const end = editor.state.doc.resolve(to);
+  const start = editor.state.doc.resolve(action === 'replace' ? replacementRange.from : to);
+  const end = editor.state.doc.resolve(action === 'replace' ? replacementRange.to : to);
   // A one-paragraph rewrite should stay inline within the current text block.
   // Headings, lists, and multiple paragraphs retain their block structure.
   const singleParagraph = parsed.childCount === 1 && parsed.firstChild?.type.name === 'paragraph';

@@ -84,7 +84,7 @@ export default class AiPromptDialogElement extends UmbModalBaseElement<AiPromptD
                 placeholder="For example: Rewrite this introduction in a friendly, concise tone."
                 .value=${this._prompt} ?disabled=${this._busy}
                 @input=${(event: Event) => { this._prompt = (event.target as HTMLTextAreaElement).value; this._content = ''; }}></textarea>
-              <p id="prompt-help" class="prompt-help">Include the topic, tone, and length you have in mind.</p>
+              <p id="prompt-help" class="prompt-help">Include the topic, tone, and length you have in mind. To rewrite existing content, select the text first or include the field's existing text as context.</p>
               ${this.data?.selectedText ? html`<details class="selection-card"><summary><umb-icon name="icon-document" aria-hidden="true"></umb-icon>Selected text</summary><p class="selection">${this.data.selectedText}</p></details>` : ''}
               <div class="context-card">
                 <label class="context"><input type="checkbox" aria-describedby="ai-context-hint" ?checked=${this._includeContext} ?disabled=${this._busy}
@@ -124,8 +124,8 @@ export default class AiPromptDialogElement extends UmbModalBaseElement<AiPromptD
               label=${selected ? 'Insert after selected text' : 'Insert'} @click=${() => this._insert('insert')}>
               <umb-icon name="icon-add" aria-hidden="true"></umb-icon>${selected ? 'Insert after selected text' : 'Insert'}
             </uui-button>
-            ${selected ? html`<uui-button look="primary" ?disabled=${this._busy} label="Replace selected text"
-              @click=${() => this._insert('replace')}><umb-icon name="icon-edit" aria-hidden="true"></umb-icon>Replace selected text</uui-button>` : ''}` : ''}
+            <uui-button look="primary" ?disabled=${this._busy} label=${selected ? 'Replace selected text' : 'Replace all content'}
+              @click=${() => this._insert('replace')}><umb-icon name="icon-edit" aria-hidden="true"></umb-icon>${selected ? 'Replace selected text' : 'Replace all content'}</uui-button>` : ''}
         </div>
       </umb-body-layout>`;
   }

@@ -3,16 +3,15 @@ using Umbraco.Cms.Core.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection;
 using EditorAssistant.AI.Umbraco.Services;
 
-namespace EditorAssistant.AI.Umbraco.Composers
+namespace EditorAssistant.AI.Umbraco.Composers;
+
+public class EditorAssistantAIUmbracoApiComposer : IComposer
 {
-    public class EditorAssistantAIUmbracoApiComposer : IComposer
+    public void Compose(IUmbracoBuilder builder)
     {
-        public void Compose(IUmbracoBuilder builder)
-        {
-            builder.Services.AddMemoryCache();
-            builder.Services.AddSingleton<IAISettingsStore, FileAISettingsStore>();
-            builder.Services.AddSingleton<IChatClientFactory, ChatClientFactory>();
-            builder.Services.AddHttpClient();
-        }
+        builder.Services.AddMemoryCache();
+        builder.Services.AddSingleton<IAISettingsStore, FileAISettingsStore>();
+        builder.Services.AddSingleton<IChatClientFactory, ChatClientFactory>();
+        builder.Services.AddHttpClient();
     }
 }

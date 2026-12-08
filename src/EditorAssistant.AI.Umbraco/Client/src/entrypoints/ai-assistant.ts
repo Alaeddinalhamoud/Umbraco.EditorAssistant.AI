@@ -239,6 +239,7 @@ export class AIAssistantSettings extends UmbLitElement {
             <umb-icon name="icon-link"></umb-icon> GitHub repository
           </a>
           <span>Editor Assistant AI &middot; Version ${__EDITOR_ASSISTANT_VERSION__}</span>
+          <p class="author-credit">Built with ❤️ by <a href="https://uk.linkedin.com/in/alaeddin-alhamoud" target="_blank" rel="noopener noreferrer">Alaeddin Alhamoud<span class="sr-only"> (opens in a new tab)</span></a></p>
         </footer>
       </div>
     `;
@@ -325,6 +326,8 @@ export class AIAssistantSettings extends UmbLitElement {
     .package-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--uui-color-border, #e4e7ec); color: var(--uui-color-text-alt, #667085); font-size: 12px; }
     .package-footer a { display: inline-flex; align-items: center; gap: 6px; color: var(--assistant-accent); text-decoration: none; }
     .package-footer a:hover { text-decoration: underline; }
+    .author-credit { flex-basis: 100%; margin: 6px 0 0; line-height: 1.6; text-align: center; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
     @media (max-width: 700px) {
       :host { padding: 16px; }
       header { flex-wrap: wrap; padding: 20px; gap: 12px; }
