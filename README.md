@@ -4,6 +4,15 @@ Editor Assistant AI helps editors write and improve content in the Umbraco Rich 
 
 ## Release notes
 
+### 1.3.0 (10 December 2026)
+
+- Add quick writing actions for spelling, clarity, length, tone, SEO suggestions, and accessibility.
+- Add text comparison with underlined additions and struck-through removals, plus copying for SEO suggestions.
+- Add optional brand writing guidelines stored with encrypted provider settings and included in editor requests.
+- Refresh the assistant workspace with responsive request and preview panels, clearer context guidance, and review controls.
+- Make setup and editor errors clearer with red borders, prominent alert icons, and readable text.
+- Show editor errors in a dismissible popup above the action buttons, spanning the dialog width with side padding. Keep buttons in place, announce errors to screen readers, and link the message to Generate/Regenerate.
+
 ### 1.2.3 (8 December 2026)
 
 - Add Replace all content to the Rich Text Editor assistant when no text is selected. Whole-field replacement preserves supported formatting, participates in change tracking, and supports undo.
@@ -34,6 +43,8 @@ Editor Assistant AI helps editors write and improve content in the Umbraco Rich 
 - Shows the assistant only on public frontend pages, never inside `/umbraco`.
 - Renders summaries in a friendly floating dialog with readable point-by-point cards.
 - Adds an **AI Assistant** action to the backoffice TipTap rich text toolbar for generating, inserting, and improving selected text.
+- Offers quick writing actions, tone changes, SEO suggestions, accessibility rewriting, and text comparison before applying a draft.
+- Applies optional brand writing guidelines saved in Setup to editor requests.
 
 ## Requirements
 
@@ -54,7 +65,7 @@ dotnet add package EditorAssistant.AI.Umbraco
 Alternatively, add the package reference to the web project's `.csproj`:
 
 ```xml
-<PackageReference Include="EditorAssistant.AI.Umbraco" Version="1.2.3" />
+<PackageReference Include="EditorAssistant.AI.Umbraco" Version="1.3.0" />
 ```
 
 Restore and start the Umbraco website:
@@ -192,7 +203,7 @@ The **AI Assistant** toolbar button uses a sparkle icon. Select it to open the i
 2. Open **Settings > Data Types** and select the Rich Text Editor data type used by your property.
 3. In its toolbar configuration, add **AI Assistant** to the desired toolbar row and save the data type. Repeat for other rich text data types where needed.
 4. Open a content item using that property. Optionally select text, then click the **AI Assistant** toolbar button.
-5. In **Your instruction**, enter a request, such as "Improve the selected text and make it more professional", and select **Generate**. Optionally check **Include the field's existing text as context** to send the entire field's plain text alongside your instruction.
+5. In **Your instruction**, enter a request, such as "Improve the selected text and make it more professional", and select **Generate**. Optionally check **Include field context** to send the entire field's plain text alongside your instruction.
 6. Review the generated preview. With text selected, choose **Replace selected text** or **Insert after selected text**. Without a selection, choose **Insert** at the captured cursor position or **Replace all content** to replace the entire field. **Regenerate** requests a new result; **Cancel** leaves the field untouched.
 7. Save or publish the content normally. Insertion uses TipTap commands and participates in the editor's change tracking and undo history.
 
@@ -206,7 +217,19 @@ The popup separates **Your instruction** and **Review your draft** into two pane
 
 The context checkbox is off by default. It sends only the current Rich Text Editor field's existing text, rather than the whole content item, to help the AI match the topic and tone. Hover over the info icon beside the checkbox, or focus it with the keyboard, to see the explanation. Press **Escape** to dismiss the tooltip. For a rewrite, select the passage to revise or enable this checkbox to supply the field text when nothing is selected. You can also include source text in your instruction. Without source text, the assistant is instructed to ask for it. Including context does not automatically change the field; review the draft and choose an insertion or replacement action to apply it.
 
+Errors in Setup and the editor dialog use a red border and a prominent alert icon alongside readable message text. Editor errors appear in a wide popup above the fixed action buttons. The popup spans the dialog width with side padding, adapts to smaller screens, and remains visible while scrolling. Use its close button to dismiss it. The action buttons stay in place. Errors are announced to screen readers and associated with Generate/Regenerate; long message text can be focused and scrolled with the keyboard.
+
 **Generate** creates the first draft; **Regenerate** requests another result. Insertion options appear after a draft is generated. **Cancel** stays available during generation and cancels the browser request.
+
+### Writing actions and review
+
+Use **Fix spelling**, **Improve clarity**, **Shorten**, **Expand**, or **Change tone** in the editor popup. Choose a tone before selecting **Change tone**. Select source text first, or enable field context to work from the whole field. Each action calls your configured provider; review the result before applying it.
+
+Enable **Compare text changes** after generation to see additions underlined and removals struck through. The comparison covers wording; the formatted preview shows headings, lists, and links. For very long content, the comparison shows the complete original and replacement instead of individual word changes.
+
+**SEO suggestions** produces a proposed title and meta description for the supplied text. Use **Copy SEO suggestions** and paste the reviewed values into your site's SEO properties. It does not update those properties automatically. **Improve accessibility** proposes clearer wording, descriptive link text, and heading structure; review the result against your page structure before applying it.
+
+In **AI Assistant > Setup**, enter optional **Brand writing guidelines** (up to 4,000 characters), such as tone, preferred terminology, or words to avoid, then select **Verify & save**. Guidelines are stored with the encrypted provider settings and included in editor requests. Existing configurations continue to work without guidelines.
 
 ### Connect a different AI implementation
 
@@ -226,7 +249,7 @@ Run the rich text command tests from the client directory with `npm test`, and b
 - API keys are never returned to the browser by the settings endpoint.
 - Encrypted settings are stored in `App_Data/EditorAssistant.AI/settings.json` under the website content root. Preserve the settings file and the application's Data Protection keys when moving an existing configuration to another environment.
 - The public summarize endpoint sends the page text to the configured provider when a visitor requests a summary.
-- The backoffice rich text assistant sends the editor's prompt, selected text, and optional field context to the configured provider when **Generate** or **Regenerate** is selected.
+- The backoffice rich text assistant sends the editor's prompt, selected text, optional field context, and any saved brand writing guidelines to the configured provider when **Generate**, **Regenerate**, or a quick writing action is selected.
 - The **Enable page summaries** switch controls the public summary button and summarize endpoint. It does not disable the authenticated Rich Text Editor assistant.
 
 ## Building from source

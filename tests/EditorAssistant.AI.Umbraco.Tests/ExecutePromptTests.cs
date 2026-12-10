@@ -88,13 +88,24 @@ public class ExecutePromptTests
         Assert.NotEmpty(typeof(AIAssistantController).GetCustomAttributes(typeof(AuthorizeAttribute), true));
     }
 
+    [Fact]
+    public async Task IncludesSavedGuidelinesInEditorRequests()
+    {
+        var provider = new Provider();
+        var result = await Controller(new Store { WritingGuidelines = "Use plain British English." }, provider)
+            .ExecutePrompt(new ExecutePromptRequest { Prompt = "Improve this", SelectedText = "Source" }, CancellationToken.None);
+        Assert.IsType<OkObjectResult>(result);
+        Assert.Contains("Use plain British English.", provider.Prompt);
+    }
+
     private sealed class Store : IAISettingsStore
     {
         public bool Enabled { get; init; } = true;
+        public string? WritingGuidelines { get; init; }
         public Task<AISettings?> GetAsync(CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            return Task.FromResult<AISettings?>(new AISettings("Ollama", "model", null, "", Enabled));
+            return Task.FromResult<AISettings?>(new AISettings("Ollama", "model", null, "", Enabled, WritingGuidelines));
         }
         public Task SaveAsync(SaveAISettingsRequest request, CancellationToken cancellationToken) => throw new NotSupportedException();
     }

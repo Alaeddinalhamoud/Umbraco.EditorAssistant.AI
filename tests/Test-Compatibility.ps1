@@ -10,7 +10,7 @@ $client = Join-Path $repo 'src/EditorAssistant.AI.Umbraco/Client'
 $hostProject = Join-Path $PSScriptRoot 'CompatibilityHost/CompatibilityHost.csproj'
 $feed = Join-Path $repo 'src/EditorAssistant.AI.Umbraco/artifacts/compatibility'
 # Unique version prevents a previous run's package being read from NuGet's cache.
-$packageVersion = '1.2.3-compatibility.' + [DateTime]::UtcNow.ToString('yyyyMMddHHmmssfff')
+$packageVersion = '1.3.0-compatibility.' + [DateTime]::UtcNow.ToString('yyyyMMddHHmmssfff')
 
 function Invoke-Checked([string] $command, [string[]] $arguments) {
     $tool = Get-Command $command -ErrorAction Stop

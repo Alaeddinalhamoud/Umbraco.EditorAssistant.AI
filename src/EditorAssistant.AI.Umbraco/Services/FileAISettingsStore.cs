@@ -57,7 +57,7 @@ public sealed class FileAISettingsStore(IWebHostEnvironment environment, IDataPr
 
                 AIAssistantController.ValidateRequest(request, apiKey);
 
-                var settings = new AISettings(request.Provider, request.Model, request.Endpoint, apiKey!, request.Enabled);
+                var settings = new AISettings(request.Provider, request.Model, request.Endpoint, apiKey!, request.Enabled, request.WritingGuidelines?.Trim());
              
                 var json = JsonSerializer.Serialize(settings);
              

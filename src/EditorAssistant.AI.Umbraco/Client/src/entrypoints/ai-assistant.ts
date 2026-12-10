@@ -6,7 +6,7 @@ import { jsonBodySerializer } from '../api/core/bodySerializer.gen.js';
 import { customElement, state } from 'lit/decorators.js';
 
 type Provider = 'Microsoft' | 'OpenAI' | 'Claude' | 'Gemini' | 'DeepSeek' | 'Ollama';
-type Settings = { provider: Provider; model: string; endpoint?: string; enabled: boolean };
+type Settings = { provider: Provider; model: string; endpoint?: string; enabled: boolean; writingGuidelines?: string };
 
 const defaultModels: Record<Provider, string> = {
   Microsoft: 'gpt-4o-mini',
@@ -37,6 +37,7 @@ export class AIAssistantSettings extends UmbLitElement {
   @state() private _saving = false;
   @state() private _testing = false;
   @state() private _summariesEnabled = true;
+  @state() private _writingGuidelines = '';
 
   connectedCallback() {
     super.connectedCallback();
@@ -60,6 +61,7 @@ export class AIAssistantSettings extends UmbLitElement {
     this._model = settings.model;
     this._endpoint = settings.endpoint ?? '';
     this._summariesEnabled = settings.enabled;
+    this._writingGuidelines = settings.writingGuidelines ?? '';
   }
 
   private async _save(event: SubmitEvent) {
@@ -101,6 +103,7 @@ export class AIAssistantSettings extends UmbLitElement {
         endpoint: this._provider === 'Microsoft' || this._provider === 'Ollama' ? this._endpoint : undefined,
         apiKey: this._apiKey || undefined,
         enabled: this._summariesEnabled,
+        writingGuidelines: this._writingGuidelines,
       },
     }).then(result => result.response!);
   }
@@ -177,6 +180,12 @@ export class AIAssistantSettings extends UmbLitElement {
                 Ollama runs locally and does not require an API key.
               </div>
             `}
+            <uui-form-layout-item>
+              <uui-label slot="label" for="writing-guidelines">Brand writing guidelines</uui-label>
+              <textarea id="writing-guidelines" rows="5" maxlength="4000" style="width:100%;box-sizing:border-box;font:inherit" .value=${this._writingGuidelines}
+                @input=${(event: Event) => { this._writingGuidelines = (event.target as HTMLTextAreaElement).value; }}></textarea>
+              <small>Optional tone, preferred terminology, and words to avoid. Applied to editor requests. Saved with Verify &amp; save.</small>
+            </uui-form-layout-item>
             <div class="actions">
               <uui-button type="button" look="secondary" .disabled=${this._testing || this._saving}
                 @click=${this._testConnection}><uui-icon name="icon-wifi"></uui-icon>${this._testing ? 'Testing...' : 'Test connection'}</uui-button>
@@ -185,7 +194,7 @@ export class AIAssistantSettings extends UmbLitElement {
               </uui-button>
             </div>
             ${this._message ? html`<p class="success" role="status">${this._message}</p>` : ''}
-            ${this._error ? html`<p class="error" role="alert">${this._error}</p>` : ''}
+            ${this._error ? html`<div class="error" role="alert" aria-atomic="true"><umb-icon name="icon-alert" aria-hidden="true"></umb-icon><span><strong>Something went wrong</strong>${this._error}</span></div>` : ''}
           </form>
         </div>
         </main><aside class="guide" aria-label="Setup guide"><div class="section-heading"><span class="step-number">2</span><div><h2 class="configuration-heading">Make it yours</h2><p class="section-subtitle">Choose where your assistant can help.</p></div></div>
@@ -320,7 +329,10 @@ export class AIAssistantSettings extends UmbLitElement {
     .actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--uui-color-border, #eaecf0); }
     .success, .error { padding: 12px 14px; border-radius: 8px; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
     .success { color: var(--uui-color-text); background: color-mix(in srgb, var(--uui-color-positive) 10%, var(--uui-color-surface)); border: 1px solid var(--uui-color-positive); border-left-width: 4px; }
-    .error { color: var(--uui-color-text); background: color-mix(in srgb, var(--uui-color-danger) 10%, var(--uui-color-surface)); border: 1px solid var(--uui-color-danger); border-left-width: 4px; }
+    .error { display: flex; align-items: flex-start; gap: 12px; margin: 13px 0; color: var(--uui-color-text, #1b1b1b); background: var(--uui-color-surface, #fff); border: 1px solid var(--uui-color-danger, #a51b29); border-left-width: 4px; }
+    .error > umb-icon { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--uui-color-danger, #a51b29); color: var(--uui-color-danger-contrast, #fff); font-size: 20px; }
+    .error > span { min-width: 0; }
+    .error strong { display: block; margin-bottom: 3px; font-weight: 600; }
     .ollama-note { padding: 12px; border-radius: 8px; background: var(--assistant-tint); color: var(--assistant-accent); font-size: 13px; }
     @media (max-width: 1000px) { .workspace { grid-template-columns: 1fr; } .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .package-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--uui-color-border, #e4e7ec); color: var(--uui-color-text-alt, #667085); font-size: 12px; }

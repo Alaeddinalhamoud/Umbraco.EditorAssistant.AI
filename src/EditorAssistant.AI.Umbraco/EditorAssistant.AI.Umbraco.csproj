@@ -10,16 +10,17 @@
   <PropertyGroup>
     <PackageId>EditorAssistant.AI.Umbraco</PackageId>
 	<Product>Umbraco.EditorAssistant.AI</Product>
-    <Version>1.2.3</Version>
+    <Version>1.3.0</Version>
     <Authors>Alaeddin Alhamoud</Authors>
 	<Copyright>Copyright © 2026 Alaeddin Alhamoud</Copyright>
     <Description>AI writing and page summaries for Umbraco 17 and 18. Generate and improve rich text with an editor toolbar assistant, and let website visitors summarize pages using a shared, securely configured AI provider.</Description>
-	<PackageReleaseNotes>1.2.3 (8 December 2026)
-- Add Replace all content to the Rich Text Editor assistant when no text is selected. Whole-field replacement preserves supported formatting, participates in change tracking, and supports undo.
-- Improve rewrite instructions to return revised content, preserve meaning and key details, and avoid invented facts or links. Use selected text first, or supplied field context when nothing is selected; ask for source text when none is supplied.
-- Clarify the popup guidance for rewriting existing content and add regression coverage for whole-field replacement, structured content, change tracking, and undo.
-- Update Google.GenAI to 2.4.0, Serilog to 4.4.2, Microsoft.Extensions.AI and Microsoft.Extensions.AI.OpenAI to 10.11.1, and Umbraco compile-time packages to 17.8.3.
-- Add an author credit and LinkedIn link to the backoffice setup footer, and synchronize package and backoffice display versions to 1.2.3.</PackageReleaseNotes>
+	<PackageReleaseNotes>1.3.0 (10 December 2026)
+- Add quick writing actions for spelling, clarity, length, tone, SEO suggestions, and accessibility.
+- Add text comparison with underlined additions and struck-through removals, plus copying for SEO suggestions.
+- Add optional brand writing guidelines stored with encrypted provider settings and included in editor requests.
+- Refresh the assistant workspace with responsive request and preview panels, clearer context guidance, and review controls.
+- Make setup and editor errors clearer with red borders, prominent alert icons, and readable text.
+- Show editor errors in a dismissible popup above the action buttons, spanning the dialog width with side padding. Keep buttons in place, announce errors to screen readers, and link the message to Generate/Regenerate.</PackageReleaseNotes>
     <PackageTags>umbraco;ai;assistant;openai;azure-openai;gemini;claude;deepseek;ollama;summarization</PackageTags>
 	<PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryType>git</RepositoryType>
