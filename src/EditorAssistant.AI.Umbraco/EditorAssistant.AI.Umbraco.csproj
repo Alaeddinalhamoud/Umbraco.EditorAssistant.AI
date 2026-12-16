@@ -10,17 +10,15 @@
   <PropertyGroup>
     <PackageId>EditorAssistant.AI.Umbraco</PackageId>
 	<Product>Umbraco.EditorAssistant.AI</Product>
-    <Version>1.3.0</Version>
+    <Version>1.3.1</Version>
     <Authors>Alaeddin Alhamoud</Authors>
 	<Copyright>Copyright © 2026 Alaeddin Alhamoud</Copyright>
     <Description>AI writing and page summaries for Umbraco 17 and 18. Generate and improve rich text with an editor toolbar assistant, and let website visitors summarize pages using a shared, securely configured AI provider.</Description>
-	<PackageReleaseNotes>1.3.0 (10 December 2026)
-- Add quick writing actions for spelling, clarity, length, tone, SEO suggestions, and accessibility.
-- Add text comparison with underlined additions and struck-through removals, plus copying for SEO suggestions.
-- Add optional brand writing guidelines stored with encrypted provider settings and included in editor requests.
-- Refresh the assistant workspace with responsive request and preview panels, clearer context guidance, and review controls.
-- Make setup and editor errors clearer with red borders, prominent alert icons, and readable text.
-- Show editor errors in a dismissible popup above the action buttons, spanning the dialog width with side padding. Keep buttons in place, announce errors to screen readers, and link the message to Generate/Regenerate.</PackageReleaseNotes>
+	<PackageReleaseNotes>1.3.1 (16 December 2026)
+- Store AI settings using the package's own persistent Data Protection key ring in App_Data/EditorAssistant.AI/DataProtection-Keys so keys survive restarts and deployments without coupling to the host key ring.
+- Automatically migrate settings encrypted by the previous host key ring when those keys are still available, and ignore unreadable settings with a warning so provider settings can be saved again from the backoffice.
+- Emit package-absolute client asset imports so frontend and backoffice chunks load reliably after live deployments.
+- Add regression tests for Data Protection key persistence, legacy migration, and unreadable settings recovery.</PackageReleaseNotes>
     <PackageTags>umbraco;ai;assistant;openai;azure-openai;gemini;claude;deepseek;ollama;summarization</PackageTags>
 	<PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryType>git</RepositoryType>

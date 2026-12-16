@@ -4,6 +4,13 @@ Editor Assistant AI helps editors write and improve content in the Umbraco Rich 
 
 ## Release notes
 
+### 1.3.1 (16 December 2026)
+
+- Store AI settings using the package's own persistent Data Protection key ring in `App_Data/EditorAssistant.AI/DataProtection-Keys`, so keys survive restarts and deployments without coupling to the host key ring.
+- Automatically migrate settings encrypted by the previous host key ring when those keys are still available, and ignore unreadable settings with a warning so provider settings can be saved again from the backoffice.
+- Emit package-absolute client asset imports so frontend and backoffice chunks load reliably after live deployments.
+- Add regression tests for Data Protection key persistence, legacy migration, and unreadable settings recovery.
+
 ### 1.3.0 (10 December 2026)
 
 - Add quick writing actions for spelling, clarity, length, tone, SEO suggestions, and accessibility.
@@ -65,7 +72,7 @@ dotnet add package EditorAssistant.AI.Umbraco
 Alternatively, add the package reference to the web project's `.csproj`:
 
 ```xml
-<PackageReference Include="EditorAssistant.AI.Umbraco" Version="1.3.0" />
+<PackageReference Include="EditorAssistant.AI.Umbraco" Version="1.3.1" />
 ```
 
 Restore and start the Umbraco website:
@@ -247,7 +254,7 @@ Run the rich text command tests from the client directory with `npm test`, and b
 
 - Cloud provider API keys are encrypted with ASP.NET Core Data Protection.
 - API keys are never returned to the browser by the settings endpoint.
-- Encrypted settings are stored in `App_Data/EditorAssistant.AI/settings.json` under the website content root. Preserve the settings file and the application's Data Protection keys when moving an existing configuration to another environment.
+- Encrypted settings are stored in `App_Data/EditorAssistant.AI/settings.json` under the website content root. The package uses its own Data Protection key ring in `App_Data/EditorAssistant.AI/DataProtection-Keys`, so keys persist across restarts and deployments; preserve both folders when moving an existing configuration to another environment and do not copy `settings.json` without its key ring.
 - The public summarize endpoint sends the page text to the configured provider when a visitor requests a summary.
 - The backoffice rich text assistant sends the editor's prompt, selected text, optional field context, and any saved brand writing guidelines to the configured provider when **Generate**, **Regenerate**, or a quick writing action is selected.
 - The **Enable page summaries** switch controls the public summary button and summarize endpoint. It does not disable the authenticated Rich Text Editor assistant.
@@ -306,6 +313,8 @@ docs/
 - **Model unavailable:** check the provider's current model list and enter the exact model or deployment name.
 - **Ollama cannot connect:** confirm `ollama serve` is running, the endpoint is reachable from the Umbraco server, and the model has been pulled.
 - **Stale frontend assets:** rebuild the client and hard-refresh the browser.
+- **"The key ... was not found in the key ring":** the saved settings file was encrypted with a different ASP.NET Core Data Protection key ring, typically because `App_Data/EditorAssistant.AI/settings.json` was copied from another environment without its `DataProtection-Keys` folder, or because it was created by a version before 1.3.x that used the host key ring. The package ignores unreadable settings so you can sign in and save the provider settings again on the live site. Settings encrypted with the previous host key ring are migrated automatically when that key ring is still available. Keep `App_Data/EditorAssistant.AI/DataProtection-Keys` persistent and backed up alongside `settings.json`.
+- **`/assets/... not found` after deploying:** republish the package with the updated client bundle (root-relative package asset imports) and clear any CDN or browser cache for old `editor-assistant-frontend.js` files.
 
 ## License
 

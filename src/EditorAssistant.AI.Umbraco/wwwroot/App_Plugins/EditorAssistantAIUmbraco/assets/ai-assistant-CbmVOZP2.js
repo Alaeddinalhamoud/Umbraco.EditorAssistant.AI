@@ -116,7 +116,7 @@ import{UmbLitElement as g}from"@umbraco-cms/backoffice/lit-element";import{UMB_A
           <a href=${"https://github.com/Alaeddinalhamoud/Umbraco.EditorAssistant.AI"} target="_blank" rel="noopener noreferrer">
             <umb-icon name="icon-link"></umb-icon> GitHub repository
           </a>
-          <span>Editor Assistant AI &middot; Version ${"1.3.0"}</span>
+          <span>Editor Assistant AI &middot; Version ${"1.3.1"}</span>
           <p class="author-credit">Built with ❤️ by <a href="https://uk.linkedin.com/in/alaeddin-alhamoud" target="_blank" rel="noopener noreferrer">Alaeddin Alhamoud<span class="sr-only"> (opens in a new tab)</span></a></p>
         </footer>
       </div>
@@ -258,4 +258,4 @@ import{UmbLitElement as g}from"@umbraco-cms/backoffice/lit-element";import{UMB_A
     }
     @media (prefers-reduced-motion: reduce) { .slider, .slider::before { transition: none; } }
   `;r([s()],t.prototype,"_provider",2);r([s()],t.prototype,"_model",2);r([s()],t.prototype,"_endpoint",2);r([s()],t.prototype,"_apiKey",2);r([s()],t.prototype,"_message",2);r([s()],t.prototype,"_error",2);r([s()],t.prototype,"_saving",2);r([s()],t.prototype,"_testing",2);r([s()],t.prototype,"_summariesEnabled",2);r([s()],t.prototype,"_writingGuidelines",2);t=r([x("editor-assistant-settings")],t);const $=t;export{t as AIAssistantSettings,$ as default};
-//# sourceMappingURL=ai-assistant-BbpY8UuH.js.map
+//# sourceMappingURL=ai-assistant-CbmVOZP2.js.map
